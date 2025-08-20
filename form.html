@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>librarymanagment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="mb-4">Add Entry</h2>
+        <form onsubmit="return ValidateForm()">
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text-id="name class="form-control" placeholder="Enter Name">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="Enter Email">
+
+    
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" id="phone" class="form-control" placeholder="Enter phone">
+
+            </div>
+            <div>
+                <button type="submit" class="btn btn-success">Submit</button>
+                <button type="rest" class="btn btn-secondary">Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function validationForm(){
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+
+            if(name=="" || email==""||phone=="") {alert("All fields required!"); return false;}
+            if(!email.includes("@")) {alert("Invalid email"); return false;}
+            if(phone.length !==10 || isNaN(phone)) {alert("Phone must be 10 digits!"); return false;}
+            return true;
+
+        }
+
+
+        function validateForm() {
+  let isValid = true;
+
+  // Get form values
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  // Clear all previous error messages
+  document.getElementById("nameError").textContent = "";
+  document.getElementById("emailError").textContent = "";
+  document.getElementById("phoneError").textContent = "";
+  document.getElementById("messageError").textContent = "";
+
+  // Validate Name
+  if (name === "") {
+    document.getElementById("nameError").textContent = "Name is required.";
+    isValid = false;
+  }
+
+  // Validate Email
+  if (email === "") {
+    document.getElementById("emailError").textContent = "Email is required.";
+    isValid = false;
+  } else if (!email.includes("@") || !email.includes(".")) {
+    document.getElementById("emailError").textContent = "Enter a valid email.";
+    isValid = false;
+  }
+
+  // Validate Phone
+  if (phone === "") {
+    document.getElementById("phoneError").textContent = "Phone number is required.";
+    isValid = false;
+  } else if (phone.length !== 10 || isNaN(phone)) {
+    document.getElementById("phoneError").textContent = "Phone must be 10 digits.";
+    isValid = false;
+  }
+
+  // Validate Message
+  if (message === "") {
+    document.getElementById("messageError").textContent = "Please enter a message.";
+    isValid = false;
+  }
+
+  return isValid;
+}
+
+</script>  
+</body>
+</html>
